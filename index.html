@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#a31621">
+<title>新年快乐</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    background: radial-gradient(ellipse at 50% 0%, #c0392b 0%, #8e1b1b 45%, #5c0e0e 100%);
+    color: #ffe9c9;
+    overflow: hidden;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    position: relative;
+  }
+  #bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+  .star { position: absolute; border-radius: 50%; background: #ffd98a; opacity: 0; animation: twinkle 3s ease-in-out infinite; }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(0.6); }
+    50% { opacity: 0.9; transform: scale(1.1); }
+  }
+  .wrap {
+    position: relative; z-index: 5;
+    height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 24px;
+  }
+  .lantern { position: absolute; top: 0; font-size: 42px; animation: swing 2.6s ease-in-out infinite; transform-origin: top center; filter: drop-shadow(0 6px 10px rgba(0,0,0,.4)); }
+  .lantern.l1 { left: 8%; animation-delay: 0s; }
+  .lantern.l2 { right: 8%; animation-delay: .9s; }
+  @keyframes swing {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(6deg); }
+    75% { transform: rotate(-6deg); }
+  }
+  .lantern .cord { width: 2px; height: 26px; background: #d4af37; margin: 0 auto; }
+  .lantern .body { width: 34px; height: 42px; background: linear-gradient(180deg, #e74c3c, #c0392b); border-radius: 50%; margin: 0 auto; position: relative; box-shadow: 0 0 18px rgba(255,120,80,.7); }
+  .lantern .body::before, .lantern .body::after { content: ""; position: absolute; left: 50%; transform: translateX(-50%); width: 20px; height: 5px; background: #d4af37; border-radius: 2px; }
+  .lantern .body::before { top: -3px; }
+  .lantern .body::after { bottom: -3px; }
+  .lantern .tassel { width: 3px; height: 16px; background: #d4af37; margin: 3px auto 0; }
+  .title {
+    font-size: clamp(40px, 12vw, 88px);
+    font-weight: 900;
+    letter-spacing: 4px;
+    background: linear-gradient(180deg, #ffe8a0 0%, #ffd75e 40%, #f4b400 70%, #d98b00 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 2px 20px rgba(255,180,0,.35);
+    animation: glow 2.4s ease-in-out infinite;
+  }
+  @keyframes glow {
+    0%, 100% { filter: drop-shadow(0 0 6px rgba(255,190,60,.4)); }
+    50% { filter: drop-shadow(0 0 22px rgba(255,210,90,.85)); }
+  }
+  .sub {
+    margin-top: 14px;
+    font-size: clamp(16px, 5vw, 24px);
+    letter-spacing: 8px;
+    color: #ffe9c9;
+    opacity: .95;
+  }
+  .year {
+    margin-top: 10px;
+    font-size: clamp(14px, 4vw, 20px);
+    letter-spacing: 3px;
+    color: #ffd98a;
+    opacity: .85;
+  }
+  .blessing {
+    margin-top: 40px;
+    max-width: 30em;
+    font-size: clamp(16px, 4.6vw, 21px);
+    line-height: 1.9;
+    color: #fff4e0;
+    letter-spacing: 1px;
+    padding: 18px 22px;
+    background: rgba(0,0,0,.16);
+    border-radius: 16px;
+    border: 1px solid rgba(255,215,120,.35);
+    animation: rise 1s ease-out both;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  .tip {
+    margin-top: 36px;
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: #ffe0a0;
+    opacity: .8;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: .5; } 50% { opacity: .95; } }
+  canvas { position: fixed; inset: 0; z-index: 10; pointer-events: none; }
+  .sheep { position: fixed; z-index: 9; pointer-events: none; font-size: 52px; transform: translate(-50%, -50%); animation: sheepUp 1.2s ease-out forwards; }
+  @keyframes sheepUp {
+    0% { opacity: 0; margin-top: 0; }
+    15% { opacity: 1; }
+    100% { opacity: 0; margin-top: -140px; }
+  }
+  .footer { position: fixed; bottom: 14px; left: 0; right: 0; z-index: 5; text-align: center; font-size: 12px; color: #e8c88a; opacity: .6; letter-spacing: 1px; }
+</style>
+</head>
+<body>
+  <div id="bg"></div>
+  <div class="wrap">
+    <div class="lantern l1"><div class="cord"></div><div class="body"></div><div class="tassel"></div></div>
+    <div class="lantern l2"><div class="cord"></div><div class="body"></div><div class="tassel"></div></div>
+    <div class="title">新年快乐</div>
+    <div class="sub">恭贺新禧</div>
+    <div class="year" id="year"></div>
+    <div class="blessing" id="blessing">岁岁常欢愉，年年皆胜意。<br>愿你在新的一年里，<br>所求皆如愿，所行皆坦途，<br>健康平安，阖家幸福，万事顺遂！</div>
+    <div class="tip">轻点屏幕 · 烟花与小羊交替出现</div>
+  </div>
+  <canvas id="fireworks"></canvas>
+  <div class="footer">愿新年，胜旧年</div>
+
+<script>
+  // 年份
+  (function(){
+    document.getElementById('year').textContent = '2027 年 · 羊年大吉';
+  })();
+
+  // 背景星光
+  (function(){
+    var bg = document.getElementById('bg');
+    var n = 40;
+    for (var i=0;i<n;i++){
+      var s = document.createElement('div');
+      s.className = 'star';
+      var size = Math.random()*3 + 1;
+      s.style.width = size + 'px';
+      s.style.height = size + 'px';
+      s.style.left = (Math.random()*100) + '%';
+      s.style.top = (Math.random()*100) + '%';
+      s.style.animationDelay = (Math.random()*3) + 's';
+      s.style.animationDuration = (2 + Math.random()*3) + 's';
+      bg.appendChild(s);
+    }
+  })();
+
+  // 烟花
+  (function(){
+    var canvas = document.getElementById('fireworks');
+    var ctx = canvas.getContext('2d');
+    var W, H;
+    function resize(){
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    var particles = [];
+    var palette = ['#ffd75e','#ff8a5c','#ff5c7a','#7ee0ff','#b18aff','#ffb347','#e0ff7e','#ffffff'];
+
+    function burst(x, y){
+      var count = 46 + Math.floor(Math.random()*30);
+      var hue = palette[Math.floor(Math.random()*palette.length)];
+      var hue2 = palette[Math.floor(Math.random()*palette.length)];
+      for (var i=0;i<count;i++){
+        var angle = Math.random()*Math.PI*2;
+        var speed = Math.random()*4.5 + 1.5;
+        var vx = Math.cos(angle)*speed;
+        var vy = Math.sin(angle)*speed;
+        var color = Math.random()<0.5 ? hue : hue2;
+        particles.push({
+          x: x, y: y, vx: vx, vy: vy,
+          life: 1, decay: 0.012 + Math.random()*0.014,
+          color: color, size: Math.random()*2.4 + 1
+        });
+      }
+    }
+
+    function launch(){
+      var x = Math.random()*W*0.7 + W*0.15;
+      var y = Math.random()*H*0.35 + H*0.2;
+      burst(x, y);
+    }
+
+    function loop(){
+      ctx.clearRect(0,0,W,H);
+      for (var i=particles.length-1;i>=0;i--){
+        var p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.045;
+        p.vx *= 0.985;
+        p.vy *= 0.985;
+        p.life -= p.decay;
+        if (p.life <= 0){ particles.splice(i,1); continue; }
+        ctx.globalAlpha = p.life;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI*2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(loop);
+    }
+    loop();
+
+    // 弹小羊
+    function spawnSheep(x, y){
+      var el = document.createElement('div');
+      el.className = 'sheep';
+      el.textContent = '🐑';
+      el.style.left = x + 'px';
+      el.style.top = y + 'px';
+      document.body.appendChild(el);
+      setTimeout(function(){ el.remove(); }, 1300);
+    }
+
+    // 点击/触摸触发：奇数烟花，偶数小羊
+    var clickCount = 0;
+    var lastTrigger = 0;
+
+    function getXY(e){
+      // 优先取 changedTouches（touchend 时 touches 可能为空）
+      var t = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0]
+            : e.touches && e.touches[0] ? e.touches[0] : null;
+      if (t) return { x: t.clientX, y: t.clientY };
+      return { x: e.clientX, y: e.clientY };
+    }
+
+    function fire(e){
+      var now = Date.now();
+      if (now - lastTrigger < 80) return; // 去重：touch 后又触发 click
+      lastTrigger = now;
+
+      var p = getXY(e);
+      if (typeof p.x !== 'number' || typeof p.y !== 'number') return;
+
+      clickCount++;
+      if (clickCount % 2 === 1) {
+        burst(p.x, p.y);
+      } else {
+        spawnSheep(p.x, p.y);
+      }
+    }
+
+    document.addEventListener('click', fire);
+    document.addEventListener('touchstart', fire, { passive: true });
+    document.addEventListener('touchend', fire, { passive: true });
+    if (window.PointerEvent) {
+      document.addEventListener('pointerdown', fire);
+    }
+
+    // 进入页面自动放一束
+    setTimeout(launch, 400);
+    setTimeout(launch, 900);
+    // 持续轻量自动烟花
+    setInterval(launch, 3200);
+  })();
+</script>
+</body>
+</html>
+
